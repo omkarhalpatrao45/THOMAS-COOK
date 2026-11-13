@@ -1,0 +1,11 @@
+import { Search, MapPin, CalendarDays, Users } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
+import { today } from '../utils/format'
+
+export default function HotelSearchForm({ compact = false, initial = {} }) {
+  const navigate = useNavigate(); const [form, setForm] = useState({ destination: initial.destination || '', checkIn: initial.checkIn || '', checkOut: initial.checkOut || '', guests: initial.guests || '2', ...initial }); const [error, setError] = useState('')
+  const update = (key, value) => setForm({ ...form, [key]: value })
+  const submit = (e) => { e.preventDefault(); if (!form.destination.trim()) return setError('Please enter a destination.'); if (!form.checkIn || !form.checkOut) return setError('Please choose your travel dates.'); if (new Date(form.checkOut) <= new Date(form.checkIn)) return setError('Check-out must be after check-in.'); setError(''); navigate(`/hotels?destination=${encodeURIComponent(form.destination)}&checkIn=${form.checkIn}&checkOut=${form.checkOut}&guests=${form.guests}`) }
+  return <form className={compact ? 'search-form compact' : 'search-form'} onSubmit={submit}>{error && <div className="form-error">{error}</div>}<label className="field destination-field"><MapPin size={19} /><span>Where to?</span><input value={form.destination} onChange={e => update('destination', e.target.value)} placeholder="City, landmark or hotel" /></label><label className="field"><CalendarDays size={18} /><span>Check in</span><input type="date" min={today} value={form.checkIn} onChange={e => update('checkIn', e.target.value)} /></label><label className="field"><CalendarDays size={18} /><span>Check out</span><input type="date" min={form.checkIn || today} value={form.checkOut} onChange={e => update('checkOut', e.target.value)} /></label><label className="field guests-field"><Users size={18} /><span>Guests</span><select value={form.guests} onChange={e => update('guests', e.target.value)}><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option></select></label><button className="primary search-btn" type="submit"><Search size={18} /> Search stays</button></form>
+}

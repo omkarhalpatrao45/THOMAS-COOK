@@ -1,0 +1,5 @@
+import { LoaderCircle, AlertCircle, SearchX } from 'lucide-react'
+export const LoadingSpinner = () => <div className="loading"><LoaderCircle className="spin" size={30} /><span>Finding your perfect stay…</span></div>
+export const ErrorMessage = ({ message = 'Something went wrong. Please try again.' }) => <div className="state-box error-state"><AlertCircle size={32} /><h3>We hit a small bump</h3><p>{message}</p></div>
+export const EmptyState = ({ message = 'Try adjusting your search or filters.' }) => <div className="state-box"><SearchX size={38} /><h3>No stays found</h3><p>{message}</p></div>
+export function ConfirmationModal({ onConfirm, onCancel }) { return <div className="modal-backdrop"><div className="modal"><div className="modal-icon">!</div><h3>Cancel this booking?</h3><p>This action cannot be undone. Your reservation will be cancelled immediately.</p><div className="modal-actions"><button className="button secondary" onClick={onCancel}>Keep booking</button><button className="button danger" onClick={onConfirm}>Cancel booking</button></div></div></div> }
