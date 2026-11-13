@@ -4,6 +4,7 @@ import com.thomascook.hotel.dto.BookingRequest;
 import com.thomascook.hotel.dto.BookingResponse;
 import com.thomascook.hotel.dto.PriceBreakdown;
 import com.thomascook.hotel.entity.Booking;
+import com.thomascook.hotel.entity.BookingRoom;
 import com.thomascook.hotel.entity.Guest;
 import com.thomascook.hotel.entity.Hotel;
 import com.thomascook.hotel.entity.RoomInventory;
@@ -93,10 +94,12 @@ public class BookingService {
                 guestRequest.phone().trim()));
         String reference = "TC" + UUID.randomUUID().toString().replace("-", "")
                 .substring(0, 12).toUpperCase(Locale.ROOT);
-        Booking booking = bookings.save(new Booking(
+        Booking booking = new Booking(
                 reference, account, guest, hotel, room,
-                request.checkIn(), request.checkOut(), request.guests(),
-                price.subtotal(), price.taxes(), price.total()));
+                request.checkIn(), request.checkOut(), request.guests(), request.rooms(),
+                price.subtotal(), price.taxes(), price.total());
+        booking.addRoom(new BookingRoom(booking, room, request.rooms()));
+        booking = bookings.save(booking);
         return BookingResponse.from(booking);
     }
 

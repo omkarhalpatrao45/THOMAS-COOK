@@ -161,6 +161,7 @@ export default function Booking() {
                 </label>
                 <label>Email address
                   <input type="email" required readOnly autoComplete="email" value={form.email} placeholder="you@example.com" />
+                  <small>Email is linked to your account and cannot be changed.</small>
                 </label>
                 <label>Phone number
                   <input type="tel" required autoComplete="tel" value={form.phone} onChange={e => update('phone', e.target.value)} placeholder="+91 98765 43210" />

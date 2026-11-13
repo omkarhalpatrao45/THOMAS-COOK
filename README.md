@@ -1,4 +1,4 @@
-# Thomas Cook Hotel Booking Portal
+﻿# Thomas Cook Hotel Booking Portal
 
 A full-stack hotel booking application built as an internship assessment. Users can browse Indian hotels, check room availability for specific dates, make bookings, retrieve and cancel reservations, and print a booking confirmation slip.
 
@@ -21,7 +21,7 @@ A full-stack hotel booking application built as an internship assessment. Users 
 |---|---|
 | Java JDK | 25 |
 | Maven | 3.9 |
-| Node.js | 18 |
+| Node.js | 20.19 (or 22.12+) |
 | npm | 9 |
 | MySQL | 8.0 |
 
@@ -41,7 +41,7 @@ No manual table creation is needed. Flyway creates and versions the schema from 
 
 ### Backend
 
-Copy `backend/.env.example` and set the values in your shell or IDE run configuration. Spring Boot reads environment variables directly — it does not load `.env` files automatically.
+Copy `backend/.env.example` and set the values in your shell or IDE run configuration. Spring Boot reads environment variables directly â€” it does not load `.env` files automatically.
 
 ```
 SERVER_PORT=8080
@@ -59,13 +59,13 @@ Set `SESSION_COOKIE_SECURE=true` when serving the application over HTTPS.
 
 ### Frontend
 
-Copy `frontend/.env.example` to `frontend/.env.local`. The default values in `.env.development` already point to `http://localhost:8080/api` and are correct for local development — no changes needed unless you run the backend on a different port.
+Copy `frontend/.env.example` to `frontend/.env.local`. The default values in `.env.development` already point to `http://localhost:8080/api` and are correct for local development â€” no changes needed unless you run the backend on a different port.
 
 ---
 
 ## Running the application locally
 
-### 1 — Start the backend
+### 1 â€” Start the backend
 
 ```bash
 # Set environment variables in your shell first, then:
@@ -77,7 +77,7 @@ The API starts on `http://localhost:8080`. Swagger UI is available at `http://lo
 
 On first start, Flyway creates all tables and the sample data runner seeds six hotels with two room types each.
 
-### 2 — Start the frontend
+### 2 â€” Start the frontend
 
 ```bash
 cd frontend
@@ -87,14 +87,14 @@ npm run dev
 
 The React app starts on `http://localhost:5173`.
 
-### 3 — Run backend tests
+### 3 â€” Run backend tests
 
 ```bash
 cd backend
 mvn test
 ```
 
-11 tests run across three test classes. H2 in-memory database is used automatically for tests — no MySQL connection required.
+11 tests run across three test classes. H2 in-memory database is used automatically for tests â€” no MySQL connection required.
 
 ---
 
@@ -114,14 +114,14 @@ mvn test
 - Create an account or sign in before booking. Passwords are stored as BCrypt hashes; booking requests use an HTTP session and CSRF protection.
 - A booking's guest email must match the signed-in account. New reservations are linked to that account; older guest bookings are not automatically claimed by matching an unverified email.
 - Select a room and fill in guest name, email, and phone.
-- The booking summary panel fetches a live price estimate from the backend as dates are entered — the total shown is always server-calculated.
+- The booking summary panel fetches a live price estimate from the backend as dates are entered â€” the total shown is always server-calculated.
 - On submission the backend independently recalculates the total. The frontend-displayed amount is never trusted.
 - A unique booking reference (format `TC` + 12 uppercase alphanumeric characters) is generated on the backend.
 
 ### Booking confirmation
 - Displays hotel, guest, dates, nights, room rate, subtotal, taxes, and total.
 - Dates are shown in DD-MM-YYYY format.
-- A **Print / Save as PDF** button triggers the browser print dialog. The printed output is a clean A4 receipt showing only the booking data — no navigation, no images.
+- A **Print / Save as PDF** button triggers the browser print dialog. The printed output is a clean A4 receipt showing only the booking data â€” no navigation, no images.
 
 ### Retrieve and cancel booking
 - Enter booking reference and the email address used when booking.
@@ -135,26 +135,26 @@ mvn test
 
 ```
 HM/
-├── backend/
-│   ├── src/main/java/com/thomascook/hotel/
-│   │   ├── config/          # SecurityConfig, SampleData seeder
-│   │   ├── controller/      # HotelController, AvailabilityController, BookingController, ApiExceptionHandler
-│   │   ├── dto/             # BookingRequest, BookingResponse, PriceBreakdown
-│   │   ├── entity/          # Hotel, RoomType, RoomInventory, Booking, BookingRoom, Guest
-│   │   ├── repository/      # Spring Data JPA repositories
-│   │   └── service/         # BookingService
-│   ├── src/test/            # BookingServiceTest, BookingRepositoryTest
-│   ├── postman/             # Postman collection
-│   └── pom.xml
-├── frontend/
-│   ├── src/
-│   │   ├── components/      # Navbar, Footer, HotelCard, RoomCard, BookingSummary, HotelSearchForm, PrintConfirmation, Common
-│   │   ├── pages/           # Home, Hotels, Details, Booking, Confirmation, Bookings
-│   │   ├── services/        # api.js (Axios)
-│   │   └── utils/           # format.js (currency, formatDate, nightsBetween)
-│   └── package.json
-├── README.md
-└── DESIGN.md
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ src/main/java/com/thomascook/hotel/
+â”‚   â”‚   â”œâ”€â”€ config/          # SecurityConfig, SampleData seeder
+â”‚   â”‚   â”œâ”€â”€ controller/      # HotelController, AvailabilityController, BookingController, ApiExceptionHandler
+â”‚   â”‚   â”œâ”€â”€ dto/             # BookingRequest, BookingResponse, PriceBreakdown
+â”‚   â”‚   â”œâ”€â”€ entity/          # Hotel, RoomType, RoomInventory, Booking, BookingRoom, Guest
+â”‚   â”‚   â”œâ”€â”€ repository/      # Spring Data JPA repositories
+â”‚   â”‚   â””â”€â”€ service/         # BookingService
+â”‚   â”œâ”€â”€ src/test/            # BookingServiceTest, BookingRepositoryTest
+â”‚   â”œâ”€â”€ postman/             # Postman collection
+â”‚   â””â”€â”€ pom.xml
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ components/      # Navbar, Footer, HotelCard, RoomCard, BookingSummary, HotelSearchForm, PrintConfirmation, Common
+â”‚   â”‚   â”œâ”€â”€ pages/           # Home, Hotels, Details, Booking, Confirmation, Bookings
+â”‚   â”‚   â”œâ”€â”€ services/        # api.js (Axios)
+â”‚   â”‚   â””â”€â”€ utils/           # format.js (currency, formatDate, nightsBetween)
+â”‚   â””â”€â”€ package.json
+â”œâ”€â”€ README.md
+â””â”€â”€ DESIGN.md
 ```
 
 ---
@@ -163,12 +163,12 @@ HM/
 
 | ID | Hotel | Location | Room types |
 |---|---|---|---|
-| h1 | The Leela Palace Udaipur | Udaipur, Rajasthan | Deluxe Room ₹18,500 · Premium Suite ₹26,400 |
-| h2 | Taj Exotica Resort & Spa | Goa, India | Deluxe Room ₹12,900 · Premium Suite ₹21,500 |
-| h3 | The Oberoi Rajvilas | Jaipur, Rajasthan | Deluxe Room ₹22,400 · Premium Suite ₹32,000 |
-| h4 | The Kumaon | Almora, Uttarakhand | Deluxe Room ₹9,800 · Premium Suite ₹14,500 |
-| h5 | ITC Grand Chola | Chennai, Tamil Nadu | Deluxe Room ₹11,200 · Premium Suite ₹18,900 |
-| h6 | Wildflower Hall | Shimla, Himachal Pradesh | Deluxe Room ₹15,600 · Premium Suite ₹24,800 |
+| h1 | The Leela Palace Udaipur | Udaipur, Rajasthan | Deluxe Room â‚¹18,500 Â· Premium Suite â‚¹26,400 |
+| h2 | Taj Exotica Resort & Spa | Goa, India | Deluxe Room â‚¹12,900 Â· Premium Suite â‚¹21,500 |
+| h3 | The Oberoi Rajvilas | Jaipur, Rajasthan | Deluxe Room â‚¹22,400 Â· Premium Suite â‚¹32,000 |
+| h4 | The Kumaon | Almora, Uttarakhand | Deluxe Room â‚¹9,800 Â· Premium Suite â‚¹14,500 |
+| h5 | ITC Grand Chola | Chennai, Tamil Nadu | Deluxe Room â‚¹11,200 Â· Premium Suite â‚¹18,900 |
+| h6 | Wildflower Hall | Shimla, Himachal Pradesh | Deluxe Room â‚¹15,600 Â· Premium Suite â‚¹24,800 |
 
 Each hotel has 12 Deluxe Rooms and 5 Premium Suites in inventory.
 
@@ -178,6 +178,7 @@ Each hotel has 12 Deluxe Rooms and 5 Premium Suites in inventory.
 
 | Method | Path | Purpose |
 |---|---|---|
+| POST | `/api/auth/logout` | Sign out and clear the session |
 | GET | `/api/hotels` | List all hotels |
 | GET | `/api/hotels/search?destination=Goa` | Search by name or location |
 | GET | `/api/hotels/{id}` | Hotel details with room types |
@@ -194,16 +195,21 @@ Import `backend/postman/Thomas-Cook-Hotels.postman_collection.json` into Postman
 
 ## Screenshots
 
-> Add screenshots to a `screenshots/` folder and link them here before submission.
+Screenshots captured from the running application:
 
-Suggested screenshots:
-1. Home page with search form
-2. Hotel listing with filters
-3. Hotel details with availability badges
-4. Booking form with live price summary
-5. Booking confirmation page
-6. Print confirmation slip (browser print preview)
-7. My Bookings — retrieve and cancel
+| Application view | Screenshot |
+|---|---|
+| Home page | ![Home page](Output/Home_page.png) |
+| Home page variation 2 | ![Home page variation 2](Output/Home_page2.png) |
+| Home page variation 3 | ![Home page variation 3](Output/Home_page3.png) |
+| Explore hotels | ![Explore hotels](Output/Explore_page.png) |
+| Sign in | ![Sign in](Output/Login_Page.png) |
+| Sign up | ![Sign up](Output/Signup_Page.png) |
+| Booking form | ![Booking form](Output/Booking_Page.png) |
+| Booking confirmation | ![Booking confirmation](Output/Booking_Confirmation.png) |
+| Printable booking bill | ![Printable booking bill](Output/Bill_Print.png) |
+| Cancel booking | ![Cancel booking](Output/Cancel_Booking.png) |
+
 
 ---
 
