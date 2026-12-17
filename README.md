@@ -65,7 +65,7 @@ Copy `frontend/.env.example` to `frontend/.env.local`. The default values in `.e
 
 ## Running the application locally
 
-### 1 â€” Start the backend
+### 1  Start the backend
 
 ```bash
 # Set environment variables in your shell first, then:
@@ -77,7 +77,7 @@ The API starts on `http://localhost:8080`. Swagger UI is available at `http://lo
 
 On first start, Flyway creates all tables and the sample data runner seeds six hotels with two room types each.
 
-### 2 â€” Start the frontend
+### 2  Start the frontend
 
 ```bash
 cd frontend
@@ -87,7 +87,7 @@ npm run dev
 
 The React app starts on `http://localhost:5173`.
 
-### 3 â€” Run backend tests
+### 3  Run backend tests
 
 ```bash
 cd backend
