@@ -136,25 +136,25 @@ mvn test
 ```
 HM/
 â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ src/main/java/com/thomascook/hotel/
-â”‚   â”‚   â”œâ”€â”€ config/          # SecurityConfig, SampleData seeder
-â”‚   â”‚   â”œâ”€â”€ controller/      # HotelController, AvailabilityController, BookingController, ApiExceptionHandler
-â”‚   â”‚   â”œâ”€â”€ dto/             # BookingRequest, BookingResponse, PriceBreakdown
-â”‚   â”‚   â”œâ”€â”€ entity/          # Hotel, RoomType, RoomInventory, Booking, BookingRoom, Guest
-â”‚   â”‚   â”œâ”€â”€ repository/      # Spring Data JPA repositories
-â”‚   â”‚   â””â”€â”€ service/         # BookingService
-â”‚   â”œâ”€â”€ src/test/            # BookingServiceTest, BookingRepositoryTest
-â”‚   â”œâ”€â”€ postman/             # Postman collection
-â”‚   â””â”€â”€ pom.xml
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ components/      # Navbar, Footer, HotelCard, RoomCard, BookingSummary, HotelSearchForm, PrintConfirmation, Common
-â”‚   â”‚   â”œâ”€â”€ pages/           # Home, Hotels, Details, Booking, Confirmation, Bookings
-â”‚   â”‚   â”œâ”€â”€ services/        # api.js (Axios)
-â”‚   â”‚   â””â”€â”€ utils/           # format.js (currency, formatDate, nightsBetween)
-â”‚   â””â”€â”€ package.json
-â”œâ”€â”€ README.md
-â””â”€â”€ DESIGN.md
+src/main/java/com/thomascook/hotel/
+ config/          # SecurityConfig, SampleData seeder
+controller/      # HotelController, AvailabilityController, BookingController, ApiExceptionHandler
+ dto/             # BookingRequest, BookingResponse, PriceBreakdown
+entity/          # Hotel, RoomType, RoomInventory, Booking, BookingRoom, Guest
+ repository/      # Spring Data JPA repositories
+ service/         # BookingService
+src/test/            # BookingServiceTest, BookingRepositoryTest
+postman/`             # Postman collection
+ pom.xml
+ frontend/
+ src/
+components/      # Navbar, Footer, HotelCard, RoomCard, BookingSummary, HotelSearchForm, PrintConfirmation, Common
+pages/           # Home, Hotels, Details, Booking, Confirmation, Bookings
+services/        # api.js (Axios)
+utils/           # format.js (currency, formatDate, nightsBetween)
+package.json
+README.md
+ DESIGN.md
 ```
 
 ---
